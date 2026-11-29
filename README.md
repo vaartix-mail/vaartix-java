@@ -1,6 +1,6 @@
 # Vaartix Java SDK
 
-[![Maven Central](https://img.shields.io/maven-central/v/com.vaartix/vaartix-java)](https://central.sonatype.com/artifact/com.vaartix/vaartix-java) [![CI](https://github.com/vaartix-mail/vaartix-java/actions/workflows/ci.yml/badge.svg)](https://github.com/vaartix-mail/vaartix-java/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Maven Central](https://img.shields.io/maven-central/v/com.vaartix/vaartix-java)](https://central.sonatype.com/artifact/com.vaartix/vaartix-java) [![CI](https://github.com/vaartix-mail/vaartix-java/actions/workflows/ci.yml/badge.svg)](https://github.com/vaartix-mail/vaartix-java/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/vaartix-mail/vaartix-java/blob/main/LICENSE)
 
 The official Java client for [Vaartix](https://vaartix.com), the transactional email API built in India.
 Data stored in India (AWS Mumbai), pricing in ₹.
