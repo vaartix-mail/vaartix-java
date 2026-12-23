@@ -11,11 +11,11 @@ Java 17 or newer. One dependency: Jackson.
 <dependency>
   <groupId>com.vaartix</groupId>
   <artifactId>vaartix-java</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
-Gradle: `implementation("com.vaartix:vaartix-java:0.1.0")`
+Gradle: `implementation("com.vaartix:vaartix-java:0.2.0")`
 
 ## Send an email
 

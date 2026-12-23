@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - `emails().list(ListEmailsRequest)`: filter the email list by `tag`, `domainId`, `since` and `until`
   (strings, `Instant`, `OffsetDateTime` or `LocalDate`), plus `status`, `search`, `days` and `apiKeyId`.

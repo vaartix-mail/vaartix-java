@@ -27,7 +27,7 @@ import java.util.List;
  */
 public final class Vaartix {
   /** This SDK's version, sent in the User-Agent header. */
-  public static final String VERSION = "0.1.0";
+  public static final String VERSION = "0.2.0";
   /** The Vaartix API. */
   public static final String DEFAULT_BASE_URL = "https://api.vaartix.com";
 
