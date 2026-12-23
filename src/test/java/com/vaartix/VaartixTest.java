@@ -11,6 +11,10 @@ import java.net.InetSocketAddress;
 import java.net.http.HttpClient;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -91,6 +95,22 @@ class VaartixTest {
     assertEquals("/emails?limit=5&before=em_9", path);
     v2.emails().cancel("em_3");
     assertEquals("/emails/em_3/cancel", path);
+  }
+
+  @Test
+  void listsWithFilters() throws IOException {
+    Vaartix v = client(200, "{\"data\":[],\"hasMore\":false}");
+    v.emails().list(new ListEmailsRequest().limit(10).before("em_9").status("bounced").search("priya").days(7)
+        .apiKeyId("key_1").tag("plan:pro annual").domainId("dom_1").since("2026-12-01").until("2026-12-08T00:00:00+05:30"));
+    assertEquals("/emails?limit=10&before=em_9&status=bounced&search=priya&days=7&apiKeyId=key_1"
+        + "&tag=plan%3Apro%20annual&domainId=dom_1&since=2026-12-01&until=2026-12-08T00%3A00%3A00%2B05%3A30", path);
+    v.emails().list(new ListEmailsRequest().since(Instant.parse("2026-12-01T04:00:00.123456Z"))
+        .until(OffsetDateTime.of(2026, 12, 8, 9, 30, 0, 0, ZoneOffset.ofHoursMinutes(5, 30))));
+    assertEquals("/emails?since=2026-12-01T04%3A00%3A00.123Z&until=2026-12-08T04%3A00%3A00Z", path);
+    v.emails().list(new ListEmailsRequest().since(LocalDate.of(2026, 12, 1)).until(LocalDate.of(2026, 12, 8)).domainId("dom_1"));
+    assertEquals("/emails?since=2026-12-01&until=2026-12-08&domainId=dom_1", path);
+    v.emails().list(new ListEmailsRequest());
+    assertEquals("/emails", path);
   }
 
   @Test

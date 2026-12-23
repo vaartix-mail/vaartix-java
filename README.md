@@ -71,6 +71,18 @@ ListEmailsResponse page = vaartix.emails().list(50, null);
 vaartix.emails().cancel("em_...");                          // a scheduled email
 ```
 
+Filter the list by tag (`order` or `order:1234`), sending domain and date range (`since` inclusive,
+`until` exclusive; a date or an ISO 8601 time with `Z` or an offset, or an `Instant`, `OffsetDateTime`
+or `LocalDate`):
+
+```java
+ListEmailsResponse page = vaartix.emails().list(new ListEmailsRequest()
+    .tag("plan:pro")
+    .since("2026-12-01")
+    .until(Instant.now()));
+// Next page: the same filters with .before(<last email's ID>).
+```
+
 ## Webhooks
 
 Check that a webhook request really came from Vaartix before you trust it. Use the **raw** body.

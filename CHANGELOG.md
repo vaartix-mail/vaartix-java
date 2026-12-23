@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `emails().list(ListEmailsRequest)`: filter the email list by `tag`, `domainId`, `since` and `until`
+  (strings, `Instant`, `OffsetDateTime` or `LocalDate`), plus `status`, `search`, `days` and `apiKeyId`.
+  `list(limit, before)` is unchanged.
+
 ## 0.1.0
 
 - First release: send (with idempotency keys, scheduling, tags, attachments and open/click tracking),
