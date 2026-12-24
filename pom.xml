@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.vaartix</groupId>
   <artifactId>vaartix-java</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
   <packaging>jar</packaging>
   <name>Vaartix Java SDK</name>
   <description>The official Java client for Vaartix, the transactional email API built in India.</description>

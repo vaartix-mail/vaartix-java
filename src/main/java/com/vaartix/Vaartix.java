@@ -27,7 +27,7 @@ import java.util.List;
  */
 public final class Vaartix {
   /** This SDK's version, sent in the User-Agent header. */
-  public static final String VERSION = "0.1.0";
+  public static final String VERSION = "0.2.0";
   /** The Vaartix API. */
   public static final String DEFAULT_BASE_URL = "https://api.vaartix.com";
 
@@ -137,10 +137,13 @@ public final class Vaartix {
 
     /** Recent emails, newest first. limit 0 uses the default (20); before pages back from an email ID. */
     public ListEmailsResponse list(int limit, String before) {
-      StringBuilder q = new StringBuilder();
-      if (limit > 0) q.append("limit=").append(limit);
-      if (before != null && !before.isEmpty()) q.append(q.length() > 0 ? "&" : "").append("before=").append(esc(before));
-      return request("GET", "/emails" + (q.length() > 0 ? "?" + q : ""), null, null, t(ListEmailsResponse.class));
+      return list(new ListEmailsRequest().limit(limit).before(before));
+    }
+
+    /** Recent emails, newest first, filtered by tag, domain, date range and more. Needs a full-access key. */
+    public ListEmailsResponse list(ListEmailsRequest query) {
+      String q = query == null ? "" : query.toQuery();
+      return request("GET", "/emails" + (q.isEmpty() ? "" : "?" + q), null, null, t(ListEmailsResponse.class));
     }
 
     /** Cancel a scheduled email before it is sent. Needs a full-access key. */

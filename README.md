@@ -11,11 +11,11 @@ Java 17 or newer. One dependency: Jackson.
 <dependency>
   <groupId>com.vaartix</groupId>
   <artifactId>vaartix-java</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
-Gradle: `implementation("com.vaartix:vaartix-java:0.1.0")`
+Gradle: `implementation("com.vaartix:vaartix-java:0.2.0")`
 
 ## Send an email
 
@@ -69,6 +69,18 @@ Needs a full-access key.
 Email email = vaartix.emails().get("em_...");               // content, status and events
 ListEmailsResponse page = vaartix.emails().list(50, null);
 vaartix.emails().cancel("em_...");                          // a scheduled email
+```
+
+Filter the list by tag (`order` or `order:1234`), sending domain and date range (`since` inclusive,
+`until` exclusive; a date or an ISO 8601 time with `Z` or an offset, or an `Instant`, `OffsetDateTime`
+or `LocalDate`):
+
+```java
+ListEmailsResponse page = vaartix.emails().list(new ListEmailsRequest()
+    .tag("plan:pro")
+    .since("2026-12-01")
+    .until(Instant.now()));
+// Next page: the same filters with .before(<last email's ID>).
 ```
 
 ## Webhooks
